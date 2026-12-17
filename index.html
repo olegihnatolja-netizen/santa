@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Таємний Санта</title>
+<meta name="claude:search" content="Таємний Санта на 7 учасників з особистими посиланнями. Кожен відкриває своє посилання з телефона і бачить лише того, кому дарує подарунок. Кожна пара зашифрована ключем з особистого посилання. Темно-зелений святковий фон з ялинкою і червоним акцентом.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0f3d2e;--ink:#f4f7f5;--card:light-dark(#ffffff,#16241e);--cink:light-dark(#0f3d2e,#eef4f0);--red:#e8263f;--muted:light-dark(#5c6f66,#9fb3a9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,system-ui,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;cursor:pointer;border:0;min-height:52px;border-radius:14px;width:100%;font-weight:500;background:var(--red);color:#fff;-webkit-tap-highlight-color:transparent}
+button.ghost{background:transparent;color:var(--muted);min-height:44px;margin-top:6px}
+button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+svg{width:96px;height:96px;display:block}
+h1{font-size:clamp(32px,9vw,44px);line-height:1.05;margin:10px 0 18px;text-align:center}
+.box{background:var(--card);color:var(--cink);border-radius:22px;padding:26px 20px;max-width:420px;width:100%;text-align:center}
+.box h2{margin:0 0 8px;font-size:22px;font-weight:500;line-height:1.25}
+.box p{margin:0 0 16px;color:var(--muted)}
+.who{font-size:clamp(36px,11vw,48px);font-weight:700;color:var(--red);margin:6px 0 16px;line-height:1.1;overflow-wrap:anywhere}
+.who{animation:pop .5s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+</style></head><body>
+<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 78,44 64,44 86,72 14,72 36,44 22,44" fill="#2f8f5b"/><rect x="44" y="72" width="12" height="16" fill="#7a4a2a"/><circle cx="50" cy="8" r="6" fill="#ffd34d"/><circle cx="40" cy="38" r="4" fill="#e8263f"/><circle cx="60" cy="56" r="4" fill="#e8263f"/><circle cx="34" cy="62" r="4" fill="#ffd34d"/><circle cx="64" cy="34" r="3.5" fill="#ffd34d"/></svg>
+<h1>Таємний Санта</h1>
+<div class="box" id="box" aria-live="polite"><h2>Відкрий своє особисте посилання</h2><p>Кожен учасник отримав власне посилання. Тільки воно покаже, кому ти даруєш подарунок.</p></div>
+<script>
+{
+const D={"066222d7fe12adca19848a2b":["8vMTMZdZwIB2Uv+g","iJyeCNcXfY7IWHaN4NeOa7iHAU2fcOyPX4t7Bfd48lHdE3mUnqt1e4B7N0mxCi5Jyw=="],"1874d53d6e2c2384925c4a51":["QL1vscmuJcZBCCex","rLZC7/4ydUrhq56AUnNCQCUAE9KNnlalISQbwswQe3ayXh11Qh27A52bhd/FV1NIQGRV"],"264ca763b3fac7418bacc99c":["uiRZ8izVzvn+foQh","pwK9E+0DYDC1Bki/C8cP7RtxzCB1E2IOyV14C9X6g4LkEvLfNFDSxNbhMU/9dxumoKEI"],"414b0e734ea2ec9dd6414f07":["R0EuGmxhWhkmAIOK","N+k8JBTvHpHqRUuDURZTVVRQlSyxaVkfRqRqve/zMn3DLV4dkMUf31LpKPbocc8eVAFpSkA="],"7a583710a406123e3fcd32d0":["IsqnQMhOQ7FyfSDl","mxgBaiXRQQuyPOp5eB9OksZqkgnL3kIZ3UqhH0DzsO0D44ir4p22nya+lX7yuy4="],"906fe51a34a4232f38d6c6af":["OCbStC/mPceUMmfy","bBVzP9NuYJpsBwLNn2OUvxLSbckuhfuNaK4gk35bqb4PHJ/5RMclzRG3KLt/uWNAyuM7"],"a736250a99f7c6883beeb53c":["nD4BVrRdhk+yM4kj","jj0vzcc9Ol/90zXwmGGs8WnL/+B4rKoMDO0Kc7ZRYrGPXiohauzyNSgnqFRDMTk="]};
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function unlock(t){
+  const e=D[hex(await sha('id:'+t)).slice(0,24)];
+  if(!e)return null;
+  const k=await crypto.subtle.importKey('raw',await sha('key:'+t),'AES-GCM',false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e[0])},k,b64(e[1]))));
+}
+const box=document.getElementById("box");
+const none='<h2>Відкрий своє особисте посилання</h2><p>Кожен учасник отримав власне посилання. Тільки воно покаже, кому ти даруєш подарунок.</p>';
+const bad='<h2>Посилання не спрацювало</h2><p>Скопіюй його повністю, разом з усім, що стоїть після знака #, і відкрий ще раз.</p>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+async function go(){
+  const t=location.hash.slice(1).trim().toLowerCase();
+  if(!t){box.innerHTML=none;return}
+  if(!window.crypto||!crypto.subtle){box.innerHTML='<h2>Браузер застарий</h2><p>Відкрий посилання в Chrome або Safari.</p>';return}
+  box.innerHTML='<p>Відкриваю…</p>';
+  let x=null;
+  try{x=await unlock(t)}catch(e){x=null}
+  if(!x){box.innerHTML=bad;return}
+  const g=esc(x.g),r=esc(x.r);
+  const ask=()=>{box.innerHTML=`<h2>Привіт, ${g}!</h2><p>Переконайся, що поруч ніхто не підглядає.</p><button id="b">Показати, кому я дарую</button>`;
+    document.getElementById("b").onclick=show};
+  const show=()=>{box.innerHTML=`<h2>${g}, ти даруєш подарунок:</h2><div class="who">${r}</div><p>Нікому не кажи!</p><button class="ghost" id="h">Сховати</button>`;
+    document.getElementById("h").onclick=ask};
+  ask();
+}
+addEventListener("hashchange",go);go();
+}
+</script>
+</body></html>
